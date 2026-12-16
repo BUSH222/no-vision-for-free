@@ -1,0 +1,9 @@
+name: no-vision-for-free
+version: "1.0.0"
+description: "Disables vision for any model whose id ends in 'free': a system-prompt rule tells the model to ask the user to help view images instead, vision_analyze/video_analyze are blocked before they run, and any image part in an outbound LLM request is replaced by a short text placeholder. An explicit vision request in the user's latest message lifts the block for that turn."
+author: "Hermes Agent (local plugin)"
+provides_hooks:
+  - pre_llm_call
+  - pre_tool_call
+provides_middleware:
+  - llm_request
